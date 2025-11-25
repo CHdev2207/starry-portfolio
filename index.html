@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⭐️ Starry Portfolio | Web Developer</title>
+  <meta name="description" content="Starry Portfolio — Professional web developer building modern, responsive websites, UI/UX design and consulting.">
+  <link rel="canonical" href="https://yourdomain.com/">
+  <meta property="og:title" content="Starry Portfolio | Web Developer">
+  <meta property="og:description" content="Professional web developer building modern, responsive websites, UI/UX design and consulting.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com/">
+  <meta property="og:image" content="https://yourdomain.com/images/og-image.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+</head>
+<body>
+  <nav class="floating-nav">
+    <ul>
+      <li><a href="#hero" data-i18n="nav_home">Home</a></li>
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+      <li><a href="#blog" data-i18n="nav_blog">Blog</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      <li>
+        <select id="lang-switch">
+          <option value="en">EN</option>
+          <option value="th">TH</option>
+        </select>
+      </li>
+      <li>
+        <select id="theme-switch">
+          <option value="default">Blue</option>
+          <option value="pink">Pink</option>
+          <option value="neon">Neon</option>
+        </select>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="glass-container">
+    <header>
+      <h1 data-i18n="title">⭐️ Starry Portfolio</h1>
+      <button id="toggle-theme">🌗</button>
+    </header>
+
+    <section class="hero" id="hero">
+      <svg class="hero-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="50" stroke="var(--accent)" stroke-width="6" fill="none">
+          <animate attributeName="r" values="40;70;40" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+      <h2 data-i18n="hero_heading">Hello, I’m a Web Developer</h2>
+      <p data-i18n="hero_subheading">I build modern, responsive websites with a sprinkle of ✨.</p>
+    </section>
+
+    <section class="about" id="about">
+      <h3 data-i18n="about_heading">About Me</h3>
+      <p data-i18n="about_text">Creative coder with a passion for clean UI and smooth UX.</p>
+    </section>
+
+    <section class="projects" id="projects">
+      <h3 data-i18n="projects_heading">Projects</h3>
+      <div class="project-grid">
+        <figure class="project-card" data-project-id="proj1">
+          <img src="images/mockup1.jpg" alt="UI Gallery project screenshot">
+          <figcaption>UI Gallery</figcaption>
+        </figure>
+        <figure class="project-card" data-project-id="proj2">
+          <img src="images/mockup2.jpg" alt="Mobile App Concept project screenshot">
+          <figcaption>Mobile App Concept</figcaption>
+        </figure>
+        <figure class="project-card" data-project-id="proj3">
+          <img src="images/mockup3.jpg" alt="Web Dashboard project screenshot">
+          <figcaption>Web Dashboard</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div id="project-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <img id="modal-image" src="" alt="Project image">
+        <h4 id="modal-title">Project Title</h4>
+        <p id="modal-desc">Project description goes here.</p>
+        <a id="modal-link" href="#" target="_blank" rel="noopener">View Live</a>
+      </div>
+    </div>
+
+    <section class="gallery" id="gallery">
+      <h3 data-i18n="gallery_heading">Gallery</h3>
+      <div class="gallery-grid">
+        <img src="images/mockup1-1.jpg" alt="Project 1 image 1" class="gallery-item" data-gallery-group="proj1">
+        <img src="images/mockup1-2.jpg" alt="Project 1 image 2" class="gallery-item" data-gallery-group="proj1">
+        <img src="images/mockup2-1.jpg" alt="Project 2 image 1" class="gallery-item" data-gallery-group="proj2">
+        <img src="images/mockup2-2.jpg" alt="Project 2 image 2" class="gallery-item" data-gallery-group="proj2">
+      </div>
+      <div id="lightbox-overlay" class="lightbox-overlay">
+        <span class="lightbox-close">×</span>
+        <img class="lightbox-image" src="" alt="Lightbox image">
+        <div class="lightbox-controls">
+          <button class="prev">‹</button>
+          <button class="next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <h3 data-i18n="services_heading">Services</h3>
+      <div class="service-grid">
+        <div class="service-card" data-i18n="service1">
+          <h4>Web Development</h4>
+          <p>Building responsive and dynamic web applications.</p>
+        </div>
+        <div class="service-card" data-i18n="service2">
+          <h4>UI/UX Design</h4>
+          <p>Designing user‑centric interfaces with great experiences.</p>
+        </div>
+        <div class="service-card" data-i18n="service3">
+          <h4>Consulting & Optimization</h4>
+          <p>Helping you improve performance and usability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <h3 data-i18n="skills_heading">Skills</h3>
+      <div class="skill">
+        <span>HTML/CSS/JS</span>
+        <div class="skill-bar"><div class="skill-fill" data-fill="90%"></div></div>
+      </div>
+      <div class="skill">
+        <span>React / Vue</span>
+        <div class="skill-bar"><div class="skill-fill" data-fill="75%"></div></div>
+      </div>
+      <div class="skill">
+        <span>UI/UX Prototyping</span>
+        <div class="skill-bar"><div class="skill-fill" data-fill="80%"></div></div>
+      </div>
+    </section>
+
+    <section class="blog" id="blog">
+      <h3 data-i18n="blog_heading">Blog</h3>
+      <div class="blog-list">
+        <article class="blog-post">
+          <h4><a href="blog/post1.html" data-i18n="blog_post1_title">Getting Started with Web Development</a></h4>
+          <p data-i18n="blog_post1_excerpt">Learn the basics of HTML, CSS and JavaScript in this beginner‑friendly guide.</p>
+        </article>
+        <article class="blog-post">
+          <h4><a href="blog/post2.html" data-i18n="blog_post2_title">Designing User‑Friendly Interfaces</a></h4>
+          <p data-i18n="blog_post2_excerpt">Tips & tricks for creating intuitive UI/UX that users love.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h3 data-i18n="contact_heading">Contact Me</h3>
+      <form id="contact-form" action="https://formspree.io/f/your‑formid" method="POST">
+        <label for="name" data-i18n="contact_name">Name</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email" data-i18n="contact_email">Email</label>
+        <input type="email" id="email" name="_replyto" required>
+        <label for="message" data-i18n="contact_message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button type="submit" data-i18n="contact_send">Send Message</button>
+      </form>
+    </section>
+
+    <div class="testimonials-slider" id="testimonials-slider">
+      <h3 data-i18n="testimonials_heading">Testimonials</h3>
+      <div class="swiper-container">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <p>"Great to work with – delivered ahead of schedule and exceeded expectations."</p>
+            <span>— Jane Doe, Client</span>
+          </div>
+          <div class="swiper-slide">
+            <p>"Very creative and detailed. Highly recommended for any web project."</p>
+            <span>— John Smith, Collaborator</span>
+          </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+
+    <button id="back-to-top">↑</button>
+
+    <footer>
+      <p data-i18n="footer">© 2025 Starry Dev. Built with 💖</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
